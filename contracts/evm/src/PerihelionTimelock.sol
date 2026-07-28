@@ -263,6 +263,13 @@ contract PerihelionTimelock {
         Operation storage op = operations[id];
         if (!op.exists) revert UnknownOperation();
         if (op.executed) revert AlreadyExecuted();
+        // Clear per-owner confirmedBy flags to allow re-proposal of the same id.
+        for (uint256 i = 0; i < _owners.length; i++) {
+            address o = _owners[i];
+            if (confirmedBy[id][o]) {
+                confirmedBy[id][o] = false;
+            }
+        }
         delete operations[id];
         emit Cancelled(id);
     }
