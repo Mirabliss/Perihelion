@@ -481,6 +481,7 @@ contract PerihelionEscrow is ILayerZeroReceiver {
     ///         passing `address(0)`.
     /// @param newOwner Address to propose as the new owner.
     function transferOwnership(address newOwner) external onlyOwner {
+        if (newOwner == address(0)) revert ZeroAddress();
         pendingOwner = newOwner;
         emit OwnershipTransferStarted(owner, newOwner);
     }
@@ -489,7 +490,7 @@ contract PerihelionEscrow is ILayerZeroReceiver {
     ///         event so off-chain monitors can clearly distinguish a cancellation
     ///         from a transfer-to-zero. Reverts if no handover is pending.
     function cancelOwnershipTransfer() external onlyOwner {
-        if (pendingOwner == address(0)) revert NotOwner();
+        if (pendingOwner == address(0)) revert NoPendingTransfer();
         pendingOwner = address(0);
         emit OwnershipTransferCancelled(owner);
     }
