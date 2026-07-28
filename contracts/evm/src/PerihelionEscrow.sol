@@ -324,6 +324,7 @@ contract PerihelionEscrow is ILayerZeroReceiver {
     error RollingWindowCapExceeded();
     error RollingWindowCapTriggered();
     error RollingWindowNotYetResettable();
+    error NoPendingTransfer();
 
     // --- Modifiers -----------------------------------------------------------
 
