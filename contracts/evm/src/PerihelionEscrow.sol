@@ -631,6 +631,9 @@ contract PerihelionEscrow is ILayerZeroReceiver {
             uint256 accumulated = _rollingWindowBuckets[windowStart] + sourceAmount;
             if (accumulated > rollingWindowCap) {
                 // Cap exceeded: trigger halt and record the window + amount for diagnostics.
+                // Note: state writes cannot persist across a revert. To ensure the
+                // circuit-breaker is observable and can be reset by admin, we set
+                // the trigger and emit an event here, then fail the call.
                 rollingWindowTriggered = true;
                 rollingWindowResetEarliestAt = block.timestamp + rollingWindowDuration;
                 emit RollingWindowCapTriggered(windowStart, accumulated);
